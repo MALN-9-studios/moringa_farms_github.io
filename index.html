@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+  <h1 class="header__title">Moringa Farms</h1>
+  <nav class="nav">
+    <a class="nav__link" onclick="showSection('home')">Home</a>
+    <a class="nav__link" onclick="showSection('products')">Products</a>
+    <a class="nav__link" onclick="showSection('about')">About Us</a>
+    <a class="nav__link" onclick="showSection('contact')">Contact</a>
+    <a class="nav__link" onclick="showSection('checkout')">Checkout</a>
+  </nav>
+</header>
+
+<section id="home" class="section section--active hero">
+  <h2 class="hero__title">Discover the Power of Moringa</h2>
+  <p class="hero__subtitle">From leaf to cream, nature’s miracle in every form.</p>
+  <button class="button" onclick="showSection('products')">Shop Now</button>
+</section>
+
+<section id="products" class="section products">
+  <h2 class="products__title">Our Favorites</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <h3 class="product-card__title">Moringa Powder</h3>
+      <p class="product-card__description">Pure, organic energy boost.</p>
+      <button class="button" onclick="addToCart('Moringa Powder')">Add to Cart</button>
+    </div>
+    <!-- Repeat for other products -->
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <h2 class="about__title">Our Story</h2>
+  <p class="about__text">Moringa Farms was born in the lush heartlands of Ghana...</p>
+</section>
+
+<section id="contact" class="section contact">
+  <h2 class="contact__title">Get in Touch</h2>
+  <form class="form" onsubmit="submitContact(event)">
+    <input class="form__input" type="text" placeholder="Your Name" required />
+    <input class="form__input" type="email" placeholder="Your Email" required />
+    <textarea class="form__textarea" placeholder="Your Message" required></textarea>
+    <button class="form__button" type="submit">Send</button>
+  </form>
+</section>
+
+<section id="checkout" class="section checkout">
+  <h2 class="checkout__title">Secure Checkout</h2>
+  <form class="form" onsubmit="submitCheckout(event)">
+    <input class="form__input" type="text" placeholder="Full Name" required />
+    <input class="form__input" type="email" placeholder="Email Address" required />
+    <input class="form__input" type="text" placeholder="Shipping Address" required />
+    <select class="form__select" required>
+      <option value="">Select Payment Method</option>
+      <option>Credit Card</option>
+      <option>PayPal</option>
+      <option>Apple Pay</option>
+      <option>Google Pay</option>
+      <option>Crypto</option>
+    </select>
+    <button class="form__button" type="submit">Place Order</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <p> &copy; 2025 Moringa Farms. All rights reserved. </p>
+</footer>
+
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function addToCart(product) {
+      alert(product + " added to cart!");
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      alert("Thank you for contacting us!");
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      alert("Order placed successfully!");
+    }
+  </script>
+
+</body>
+</html>
+
+</body>
+</html>
